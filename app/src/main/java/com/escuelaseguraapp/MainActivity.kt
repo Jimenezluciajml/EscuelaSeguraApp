@@ -1,9 +1,20 @@
+/**
+ * Escuela Segura APP - Jefatura Distrital San Miguel
+ * 
+ * Proyecto: Sistema de Gestión de Higiene y Seguridad Escolar
+ * Autoría: J.V.E.S.
+ * Fecha: 2024
+ */
+
 package com.escuelaseguraapp
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -158,7 +169,7 @@ fun AuthHeader() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 24.dp, vertical = 16.dp),
+            .padding(horizontal = 24.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
@@ -212,13 +223,15 @@ fun LoginScreen(onLoginSuccess: (String) -> Unit, onNavigateToRegister: () -> Un
             )
     ) {
         Column(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(modifier = Modifier.height(40.dp))
             AuthHeader()
             
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             Card(
                 modifier = Modifier
@@ -229,13 +242,13 @@ fun LoginScreen(onLoginSuccess: (String) -> Unit, onNavigateToRegister: () -> Un
                 colors = CardDefaults.cardColors(containerColor = Color.White),
             ) {
                 Column(
-                    modifier = Modifier.padding(24.dp),
+                    modifier = Modifier.padding(20.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     // Logo central (Imagen proporcionada)
                     Box(
                         modifier = Modifier
-                            .size(120.dp)
+                            .size(100.dp)
                             .clip(RoundedCornerShape(16.dp)),
                         contentAlignment = Alignment.Center
                     ) {
@@ -488,10 +501,11 @@ fun RegisterScreen(onNavigateToLogin: () -> Unit) {
             )
     ) {
         Column(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(modifier = Modifier.height(40.dp))
             AuthHeader()
             
             Spacer(modifier = Modifier.height(20.dp))
@@ -799,9 +813,9 @@ fun StudentDashboard(onLogout: () -> Unit) {
                     ) {
                         when (page) {
                             0 -> item { EmergencyModule() }
-                            1 -> item { ProtocolModule() }
-                            2 -> item { ResourcesModule() }
-                            3 -> item { ContactModule() }
+                            1 -> item { ResourcesModule() }
+                            2 -> item { ProtocolModule() }
+                            3 -> item { ContactosModule() }
                         }
                         item { Footer() }
                     }
@@ -874,9 +888,9 @@ fun PersonalDashboard(onLogout: () -> Unit) {
                     ) {
                         when (page) {
                             0 -> item { EmergencyModule() }
-                            1 -> item { ProtocolModule() }
-                            2 -> item { ResourcesModule() }
-                            3 -> item { ContactModule() }
+                            1 -> item { ResourcesModule() }
+                            2 -> item { ProtocolModule() }
+                            3 -> item { ContactosModule() }
                         }
                         item { Footer() }
                     }
@@ -1163,7 +1177,7 @@ fun AdminInicioView() {
 @Composable
 fun AdminStatCard(modifier: Modifier = Modifier, icon: ImageVector, value: String, label: String, isStatus: Boolean = false) {
     Card(
-        modifier = modifier.height(160.dp),
+        modifier = modifier.height(130.dp),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
@@ -1368,7 +1382,11 @@ fun AdminProtocolosView() {
 
 @Composable
 fun AdminBottomBar() {
-    NavigationBar(containerColor = Color.White, tonalElevation = 8.dp, modifier = Modifier.height(72.dp)) {
+    NavigationBar(
+        containerColor = Color.White, 
+        tonalElevation = 8.dp, 
+        modifier = Modifier.navigationBarsPadding().height(64.dp)
+    ) {
         val items = listOf("Panel" to Icons.Default.SupervisorAccount, "Alertas" to Icons.Default.Notifications, "Publicar" to Icons.Default.Publish, "Config." to Icons.Default.Settings)
         items.forEach { (label, icon) ->
             NavigationBarItem(
@@ -1387,8 +1405,9 @@ fun AdminHeader(onLogout: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(80.dp)
-            .padding(horizontal = 24.dp),
+            .statusBarsPadding()
+            .height(64.dp)
+            .padding(horizontal = 16.dp),
         contentAlignment = Alignment.Center
     ) {
         Row(
@@ -1396,27 +1415,29 @@ fun AdminHeader(onLogout: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
+            // Logo Izquierda
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(modifier = Modifier.size(32.dp).border(1.dp, Color.White.copy(alpha = 0.5f), CircleShape), contentAlignment = Alignment.Center) {
                     Icon(Icons.Default.Security, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
                 }
-                Spacer(modifier = Modifier.width(12.dp))
+                Spacer(modifier = Modifier.width(10.dp))
                 Column {
-                    Text("PCIA. DE BUENOS AIRES", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = Color.White.copy(alpha = 0.8f))
-                    Text("Jefatura Distrital San Miguel", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                    Text("PCIA. DE BUENOS AIRES", fontSize = 8.sp, fontWeight = FontWeight.Bold, color = Color.White.copy(alpha = 0.8f))
+                    Text("Jefatura Distrital San Miguel", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White)
                 }
             }
 
+            // Acciones Derecha (Badge + Logout)
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(modifier = Modifier.clip(CircleShape).background(Color(0xFFFEF3C7)).padding(horizontal = 10.dp, vertical = 4.dp)) {
-                    Text("ADMIN", color = Color(0xFF92400E), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                Box(modifier = Modifier.clip(CircleShape).background(Color(0xFFFEF3C7)).padding(horizontal = 8.dp, vertical = 2.dp)) {
+                    Text("ADMIN", color = Color(0xFF92400E), fontSize = 10.sp, fontWeight = FontWeight.ExtraBold)
                 }
-                Spacer(modifier = Modifier.width(12.dp))
+                Spacer(modifier = Modifier.width(8.dp))
                 IconButton(
                     onClick = onLogout,
                     modifier = Modifier.size(36.dp).background(Color.White.copy(alpha = 0.2f), RoundedCornerShape(8.dp))
                 ) {
-                    Icon(Icons.Default.Logout, contentDescription = null, modifier = Modifier.size(18.dp), tint = Color.White)
+                    Icon(Icons.Default.Logout, contentDescription = "Salir", modifier = Modifier.size(18.dp), tint = Color.White)
                 }
             }
         }
@@ -1455,12 +1476,13 @@ fun AdminHorizontalNav(selectedPageIndex: Int, onSectionClick: (Int) -> Unit) {
 
 @Composable
 fun NavigationBarHorizontal(selectedPageIndex: Int, onSectionClick: (Int) -> Unit) {
-    val sections = listOf("Emergencia", "Protocolos", "Recursos", "Contacto")
+    val sections = listOf("Emergencia", "Recursos", "Protocolos", "Contactos")
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 24.dp, end = 24.dp, top = 4.dp, bottom = 4.dp),
+            .padding(start = 24.dp, end = 24.dp, top = 4.dp, bottom = 4.dp)
+            .horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         sections.forEachIndexed { index, section ->
@@ -1492,8 +1514,9 @@ fun FixedHeader(onLogout: () -> Unit, userName: String = "Juan P.", roleName: St
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(72.dp)
-            .padding(horizontal = 24.dp),
+            .statusBarsPadding()
+            .height(64.dp)
+            .padding(horizontal = 16.dp),
         contentAlignment = Alignment.Center
     ) {
         Row(
@@ -1515,43 +1538,43 @@ fun FixedHeader(onLogout: () -> Unit, userName: String = "Juan P.", roleName: St
                 Column {
                     Text(
                         text = "PCIA. DE BUENOS AIRES",
-                        fontSize = 9.sp,
+                        fontSize = 8.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color.White.copy(alpha = 0.8f)
                     )
                     Text(
                         text = "Jefatura Distrital San Miguel",
-                        fontSize = 14.sp,
+                        fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color.White
                     )
                 }
             }
 
-            // Badge Centro (VISTA FINAL)
-            Box(
-                modifier = Modifier
-                    .clip(CircleShape)
-                    .background(Color(0xFFDCFCE7))
-                    .padding(horizontal = 10.dp, vertical = 2.dp)
-            ) {
-                Text(
-                    text = "VISTA FINAL",
-                    color = Color(0xFF166534),
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.ExtraBold
-                )
-            }
-
-            // Usuario Derecha
+            // Acciones Derecha (User + Logout)
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = userName,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White
-                )
-                Spacer(modifier = Modifier.width(12.dp))
+                Column(horizontalAlignment = Alignment.End) {
+                    Text(
+                        text = userName,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
+                    Box(
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .background(Color(0xFFDCFCE7))
+                            .padding(horizontal = 6.dp, vertical = 1.dp)
+                    ) {
+                        Text(
+                            text = "VISTA FINAL",
+                            color = Color(0xFF166534),
+                            fontSize = 8.sp,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.width(10.dp))
                 IconButton(
                     onClick = { onLogout() },
                     modifier = Modifier
@@ -1575,7 +1598,7 @@ fun BottomNavigationBarPlaceholder() {
     NavigationBar(
         containerColor = Color.White,
         tonalElevation = 8.dp,
-        modifier = Modifier.height(72.dp)
+        modifier = Modifier.navigationBarsPadding().height(64.dp)
     ) {
         val items = listOf(
             Triple("Inicio", Icons.Default.Home, "Inicio"),
@@ -1761,7 +1784,7 @@ fun EmergencyModule() {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(300.dp)
+                        .height(220.dp)
                         .background(Color.White, RoundedCornerShape(12.dp))
                         .border(1.dp, Color.LightGray, RoundedCornerShape(12.dp)),
                     contentAlignment = Alignment.Center
@@ -2019,42 +2042,104 @@ fun ResourceItem(icon: ImageVector, title: String, desc: String) {
 }
 
 @Composable
-fun ContactModule() {
+fun ContactosModule() {
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = 24.dp, end = 24.dp, top = 0.dp, bottom = 16.dp)
     ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                Icons.Default.Phone,
+                contentDescription = null,
+                tint = Color(0xFF1B3A6B),
+                modifier = Modifier.size(24.dp)
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Text(
+                text = "Contactos de Emergencia",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = Color(0xFF1B3A6B)
+            )
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Text(
+            text = "Líneas de asistencia inmediata disponibles las 24hs.",
+            fontSize = 14.sp,
+            color = Color.Gray
+        )
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        val contacts = listOf(
+            Triple(Icons.Default.LocalFireDepartment, "Bomberos", "100"),
+            Triple(Icons.Default.MedicalServices, "Emergencias Médicas", "107"),
+            Triple(Icons.Default.Phone, "Policía", "911"),
+            Triple(Icons.Default.Security, "Defensa Civil", "103"),
+            Triple(Icons.Default.Apartment, "Dirección Escolar", "4664-1234")
+        )
+
+        contacts.forEach { (icon, name, number) ->
+            ContactCard(icon, name, number)
+            Spacer(modifier = Modifier.height(12.dp))
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        // Info Institucional al final
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(containerColor = Color.White),
-            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+            colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.5f))
         ) {
-            Column(modifier = Modifier.padding(24.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.Apartment, contentDescription = null, tint = Color(0xFF1B3A6B), modifier = Modifier.size(28.dp))
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Text("Jefatura Distrital San Miguel", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1B3A6B))
-                }
-                Spacer(modifier = Modifier.height(16.dp))
-                Text("© 2024 Jefatura Distrital San Miguel", fontSize = 12.sp, color = Color.Gray)
-                Spacer(modifier = Modifier.height(24.dp))
-                
-                val links = listOf("Privacidad", "Contacto", "Mapa del Sitio")
+            Column(modifier = Modifier.padding(20.dp)) {
+                Text("Información de la Institución", fontWeight = FontWeight.Bold, color = Color(0xFF1B3A6B))
+                Text("Jefatura Distrital San Miguel", fontSize = 13.sp, color = Color.Gray)
+                Spacer(modifier = Modifier.height(12.dp))
+                val links = listOf("Privacidad", "Mapa del Sitio")
                 links.forEach { link ->
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 4.dp)
-                            .background(Color(0xFFF1F5F9), RoundedCornerShape(12.dp))
-                            .clickable { }
-                            .padding(16.dp)
-                    ) {
-                        Text(link, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = Color(0xFF1B3A6B))
-                    }
+                    Text(link, color = Color(0xFF2563EB), fontSize = 12.sp, modifier = Modifier.padding(vertical = 4.dp).clickable { })
                 }
             }
+        }
+    }
+}
+
+@Composable
+fun ContactCard(icon: ImageVector, name: String, number: String) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .background(Color(0xFFF1F5F9), RoundedCornerShape(12.dp)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(icon, contentDescription = null, tint = Color(0xFF1B3A6B), modifier = Modifier.size(20.dp))
+            }
+            Spacer(modifier = Modifier.width(16.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = name, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = Color(0xFF1B3A6B))
+                Text(text = "Número de emergencia", fontSize = 12.sp, color = Color.Gray)
+            }
+            Text(
+                text = number,
+                color = Color(0xFF2563EB),
+                fontWeight = FontWeight.Black,
+                fontSize = 18.sp,
+                modifier = Modifier.clickable { /* Intent dial */ }
+            )
         }
     }
 }
@@ -2072,6 +2157,13 @@ fun Footer() {
             text = "© 2024 Jefatura Distrital San Miguel",
             color = Color.Gray,
             fontSize = 12.sp
+        )
+        Text(
+            text = "Desarrollado por J.V.E.S.",
+            color = Color(0xFF1B3A6B),
+            fontSize = 11.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(top = 4.dp)
         )
         Spacer(modifier = Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
